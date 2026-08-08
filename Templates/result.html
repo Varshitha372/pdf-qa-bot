@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDF Q&A Bot - Answer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="result-container">
+
+        <div class="result-header">
+            <div class="icon">🤖</div>
+            <h1>PDF Q&A Bot</h1>
+            <p>Answer generated from your uploaded PDF</p>
+        </div>
+
+        <!-- Question -->
+        <div class="result-card">
+
+            <h2>🔍 Your Question</h2>
+
+            <div class="question-box">
+                {{ question }}
+            </div>
+
+        </div>
+
+        <!-- Answer -->
+        <div class="result-card answer-card">
+
+            <h2>🤖 Answer</h2>
+
+            <div class="answer-box">
+                {{ answer }}
+            </div>
+
+        </div>
+
+        <!-- Retrieved Information -->
+        <div class="result-card">
+
+            <h2>📚 Retrieved Information</h2>
+
+            <div class="context-box">
+                <pre>{{ context }}</pre>
+            </div>
+
+        </div>
+
+        <div class="back-section">
+
+            <a href="/" class="back-button">
+                ← Upload Another PDF
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
