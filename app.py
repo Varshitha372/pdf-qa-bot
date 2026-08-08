@@ -1,10 +1,8 @@
 from flask import Flask, render_template, request
-
+from utils.embeddings import generate_embedding, generate_embeddings
 from utils.pdf_reader import extract_text_from_pdf
 from utils.chunking import chunk_text
-from utils.embeddings import generate_embedding
 from utils.llms import generate_answer
-
 from utils.vector_store import (
     clear_vector_store,
     store_embeddings,
@@ -15,7 +13,6 @@ import os
 
 
 app = Flask(__name__)
-
 
 UPLOAD_FOLDER = "uploads"
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
@@ -59,11 +56,8 @@ def upload_pdf():
         return "No text could be extracted from the PDF."
 
     # Generate embeddings for each chunk
-    embeddings = []
-
-    for chunk in chunks:
-        embedding = generate_embedding(chunk)
-        embeddings.append(embedding)
+    # Generate embeddings for all chunks
+    embeddings = generate_embeddings(chunks)
 
     print("=" * 50)
     print("Total Chunks:", len(chunks))
@@ -80,7 +74,6 @@ def upload_pdf():
 
     # Print chunks in terminal
     for i, chunk in enumerate(chunks):
-
         print(f"\nChunk {i + 1}")
         print("-" * 30)
         print(chunk[:200])
