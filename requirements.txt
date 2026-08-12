@@ -1,6 +1,6 @@
 Flask
+gunicorn
 pypdf==6.14.2
 google-genai
-chromadb
 python-dotenv
-gunicorn
+chromadb
